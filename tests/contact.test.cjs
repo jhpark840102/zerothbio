@@ -48,7 +48,8 @@ function harness(options={}){
   doc.documentElement={lang:options.lang||'ko'};doc.getElementById=id=>fields[id]||null;
   doc.querySelectorAll=()=>[];doc.createElement=tag=>new Element(tag);
   doc.createTextNode=text=>({textContent:text});
-  const location={href:'https://www.zerothbio.com/ko/'},sends=[],requests=[];
+  const route=new URL(options.url||'https://www.zerothbio.com/ko/');
+  const location={href:route.href,search:route.search,hash:route.hash},sends=[],requests=[];
   const window={location,emailjs:{init(){if(options.initThrows)throw new Error('SDK unavailable');},send(service,template,params){sends.push({service,template,params:JSON.parse(JSON.stringify(params))});return options.send?options.send():Promise.resolve({status:200});}}};
   if(options.noSDK)delete window.emailjs;
   class Clock extends Date{constructor(...args){super(...(args.length?args:[now]));}static now(){return now;}}
@@ -68,6 +69,23 @@ function harness(options={}){
   return {fields,form,status,button,topic,doc,location,sends,requests,snapshot,inquire,advance(ms=4000){now+=ms;},submit(){return form.dispatch('submit');},get resets(){return resets;}};
 }
 
+test('a design-tool inquiry selects the technical topic and focuses the form without modifying visitor fields',()=>{
+  const h=harness({url:'https://www.zerothbio.com/ko/?inquiry=technical#cform'});
+  assert.equal(h.topic.value,'기술 문의');
+  assert.equal(h.doc.activeElement,h.form);
+  assert.equal(h.fields['f-msg'].value,'First line\n  Preserve this message.  ');
+  assert.equal(h.fields['f-product-context'].hidden,true);
+  assert.equal(h.sends.length,0);assert.equal(h.requests.length,0);
+});
+
+test('unknown inquiry routes and arbitrary message parameters do not fill or submit the form',()=>{
+  const h=harness({url:'https://www.zerothbio.com/ko/?inquiry=unknown&message=ATG&product=C1110#cform'});
+  assert.equal(h.topic.value,'CFPS Kit 주문·견적');
+  assert.equal(h.fields['f-msg'].value,'First line\n  Preserve this message.  ');
+  assert.equal(h.fields['f-product'].value,'');
+  assert.equal(h.sends.length,0);assert.equal(h.requests.length,0);
+});
+
 test('quick valid submission is not reported as sent and keeps all entries',async()=>{
   const h=harness(),before=h.snapshot();h.submit();await settle();
   assert.equal(h.sends.length,0);assert.equal(h.requests.length,0);assert.equal(h.resets,0);
@@ -78,7 +96,7 @@ test('honeypot hold preserves entries and offers an honest email fallback',async
   const h=harness();h.fields['f-website'].value='autofill.example';h.advance();const before=h.snapshot();h.submit();await settle();
   assert.equal(h.sends.length,0);assert.equal(h.resets,0);assert.deepEqual(h.snapshot(),before);
   assert.match(h.status.textContent,/문의가 전송되지 않았습니다/);
-  assert.ok(h.status.children.some(child=>child.tagName==='A'&&child.href.startsWith('mailto:zerothbio01@gmail.com?')));
+  assert.ok(h.status.children.some(child=>child.tagName==='A'&&child.href.startsWith('mailto:zerothbio@zerothbio.com?')));
 });
 
 test('provider success includes selected product in the existing message field and then clears the form',async()=>{
@@ -111,7 +129,7 @@ test('email-app mode announces the mode before submission and preserves a produc
   assert.equal(h.button.textContent,'메일앱에서 작성');assert.match(h.fields['form-delivery-note'].textContent,/메일앱에서 직접 전송/);
   h.inquire('cfps','C1120','CFPS Kit · 200 rxn (C1120)');h.advance();const before=h.snapshot();h.submit();await settle();
   const draft=new URL(h.location.href);
-  assert.equal(draft.protocol,'mailto:');assert.equal(draft.pathname,'zerothbio01@gmail.com');
+  assert.equal(draft.protocol,'mailto:');assert.equal(draft.pathname,'zerothbio@zerothbio.com');
   assert.match(draft.searchParams.get('body'),/CFPS Kit · 200 rxn \(C1120\)/);assert.ok(draft.searchParams.get('body').endsWith(original));
   assert.deepEqual(h.snapshot(),before);assert.equal(h.resets,0);assert.equal(h.sends.length,0);assert.equal(h.requests.length,0);
   assert.match(h.status.textContent,/아직 문의가 전송된 것은 아닙니다/);assert.doesNotMatch(h.status.className,/\bok\b/);

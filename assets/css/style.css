@@ -71,6 +71,8 @@ nav.primary a[aria-current="true"]{background:var(--z-info);border-bottom-color:
 @media (min-width:1280px){.mnav{display:none}}
 @media (max-width:600px){header.site > .wrap{gap:var(--z-space-2)}.logo img{width:clamp(6.5rem,32vw,9rem);height:auto}.lang>svg{display:none}.menu-btn{padding-inline:var(--z-space-3)}}
 
+@media (max-width:359px){header.site > .wrap{gap:var(--z-space-1)}.menu-btn{padding-inline:var(--z-space-2)}}
+
 /* Buttons §09 */
 .btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:var(--z-r-sm);font:600 15px var(--z-sans);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background .15s,border-color .15s}
 .btn-primary{background:var(--z-teal);color:var(--z-navy)}
@@ -285,6 +287,7 @@ table.spec tr:first-child th,table.spec tr:first-child td{border-top:1px solid v
 .mygenlab{position:relative;overflow:hidden;background:#fff}
 .mygenlab::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:linear-gradient(90deg,var(--z-navy) 0 28%,var(--z-teal) 28% 100%)}
 .myg-hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px 72px;align-items:end;margin-bottom:var(--stack-lg)}
+.myg-logo{display:block;width:256px;max-width:100%;height:auto;margin:0 0 6px -11px}
 .myg-hero h2{font-size:clamp(34px,4.5vw,58px)}
 .myg-intro{border-left:2px solid var(--z-teal);padding-left:28px}
 .myg-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px}
@@ -375,6 +378,7 @@ footer h4{font-family:var(--z-mono);font-weight:500;font-size:12px;letter-spacin
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer a{color:var(--z-teal);text-decoration:none;overflow-wrap:anywhere}
 footer a:hover{text-decoration:underline}
+footer a[href^="mailto:"]{overflow-wrap:anywhere}
 .f-bottom{margin-top:48px;padding-top:20px;border-top:1px solid #2A4461;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-family:var(--z-mono);font-size:12px;color:#8FA3B8}
 @media (max-width:900px){.f-grid{grid-template-columns:1fr 1fr}.f-grid>div:first-child{grid-column:1/-1}}
 @media (max-width:600px){

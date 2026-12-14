@@ -38,7 +38,7 @@
   var f=document.getElementById('cform'),msg=document.getElementById('form-msg');
   if(!f)return;
   var C=window.ZBIO_FORM||{};
-  var ADMIN=C.adminEmail||'zerothbio01@gmail.com';
+  var ADMIN=C.adminEmail||'zerothbio@zerothbio.com';
   var MIN_FILL=typeof C.minFillMs==='number'?C.minFillMs:3000, THROTTLE=typeof C.throttleMs==='number'?C.throttleMs:10000;
   var M=ko?{
     missing:'다음 필수 항목을 입력해 주세요: ', consent:'개인정보 수집·이용 동의',
@@ -69,6 +69,13 @@
   var selectedProductLabel='';
   var g=function(id){var el=document.getElementById(id);return el?(el.value||'').trim():''};
   function currentTopic(){var option=topic&&topic.options[topic.selectedIndex];return option?option.getAttribute('data-topic'):'';}
+  function selectInquiryTopic(key){
+    if(!topic||!key)return false;
+    for(var i=0;i<topic.options.length;i++){
+      if(topic.options[i].getAttribute('data-topic')===key){topic.selectedIndex=i;return true;}
+    }
+    return false;
+  }
   function clearProduct(){
     if(product)product.value='';
     selectedProductLabel='';
@@ -83,15 +90,16 @@
     if(productContext)productContext.hidden=false;
   }
   clearProduct();
+  // Cross-page inquiry links carry only a known topic, never a visitor's sequence or message.
+  var entryTopic=new URLSearchParams(location.search||'').get('inquiry');
+  if(selectInquiryTopic(entryTopic)&&location.hash==='#cform')f.focus({preventScroll:true});
   if(productClear)productClear.addEventListener('click',function(){clearProduct();if(topic)topic.focus();});
   if(topic)topic.addEventListener('change',function(){if(currentTopic()!=='cfps')clearProduct();});
   document.addEventListener('click',function(e){
     var link=e.target.closest&&e.target.closest('a[data-inquiry-topic]');
     if(!link||!topic)return;
     var key=link.getAttribute('data-inquiry-topic');
-    for(var i=0;i<topic.options.length;i++){
-      if(topic.options[i].getAttribute('data-topic')===key){topic.selectedIndex=i;break;}
-    }
+    if(!selectInquiryTopic(key))return;
     if(currentTopic()!=='cfps')clearProduct();
     else if(link.hasAttribute('data-inquiry-product'))selectProduct(link.getAttribute('data-inquiry-product'),link.getAttribute('data-product-label'));
     else clearProduct();

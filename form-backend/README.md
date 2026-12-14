@@ -1,20 +1,20 @@
 # 문의 폼 → 관리자 이메일 전송 설정 (EmailJS)
 
-홈페이지 문의 폼을 제출하면 **EmailJS**가 zerothbio@gmail.com으로 알림 메일을 즉시 보냅니다.
+**EmailJS** 설정을 완료하면 홈페이지 문의 폼을 제출할 때 zerothbio@zerothbio.com으로 알림 메일을 보냅니다. 미설정 시에는 방문자의 메일 앱이 열립니다.
 서버 없이 브라우저에서 바로 전송되며, 설정값은 `assets/js/config.js` **한 파일**에만 입력하면 영문·국문 페이지에 모두 적용됩니다. 소요 시간 약 10분.
 
 > 이 폴더(`form-backend/`)는 사이트에서 사용하지 않습니다. 설정 후 저장소에서 지워도 됩니다.
 
 ## 1. 계정·메일 서비스 연결
-1. https://www.emailjs.com 가입 (zerothbio@gmail.com 권장)
-2. **Email Services → Add New Service → Gmail** → *Connect Account*로 zerothbio@gmail.com 연결
+1. https://www.emailjs.com 가입
+2. **Email Services → Add New Service → Gmail** → *Connect Account*로 발신용 계정 연결
    - "Send email on your behalf" 권한 체크 필수
 3. 생성된 **Service ID** 복사 (예: `service_ab12cd3`)
 
 ## 2. 템플릿 만들기
 1. **Email Templates → Create New Template**
 2. `emailjs/template-admin-notification.html` 파일 상단 주석의 **Settings** 값을 그대로 입력
-   - To Email `zerothbio@gmail.com` · Reply To `{{reply_to}}` · Subject `[ZerothBIO 홈페이지 문의] {{topic}} — {{name}} ({{org}})`
+   - To Email `zerothbio@zerothbio.com` · Reply To `{{reply_to}}` · Subject `[ZerothBIO 홈페이지 문의] {{topic}} — {{name}} ({{org}})`
 3. Content → **Code editor**에 파일 본문(HTML) 붙여넣기 → Save
 4. **Template ID** 복사 (예: `template_x9y8z7w`)
 5. (선택) 문의자 자동 회신: **Auto-Reply** 탭에서 `emailjs/template-auto-reply.html`로 두 번째 템플릿 연결

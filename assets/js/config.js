@@ -13,7 +13,7 @@ window.ZBIO_FORM = {
   },
 
   endpoint: '',                   // alternative backend URL (Apps Script / Formspree) when provider = 'endpoint'
-  adminEmail: 'zerothbio01@gmail.com', // client email-app fallback; EmailJS recipients are set in its server template
+  adminEmail: 'zerothbio@zerothbio.com', // client email-app fallback; EmailJS recipients are set in its server template
   minFillMs: 3000,                // faster submissions are held with a retry notice; entries are preserved
   throttleMs: 10000               // one submission per 10 s per browser
 };

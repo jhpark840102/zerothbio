@@ -53,9 +53,14 @@ Then in Settings → Pages, enable **Enforce HTTPS** once the certificate is iss
 
 - Settings live in **one file**: `assets/js/config.js` (EmailJS Public Key, Service ID, Template ID). Both EN and KR pages use it.
 - Setup guide (Korean) and ready-to-paste email templates: `form-backend/README.md`, `form-backend/emailjs/`.
-- Empty values = fallback: opens the visitor's email app. Send failure = one-click email-app fallback.
+- Empty values = fallback: the form labels its action as an email draft and opens the visitor's email app. The visitor must send the draft there; opening it is never reported as successful delivery. Send failure = one-click email-app fallback, with entries preserved.
+- `adminEmail` controls the client email-app fallback (`zerothbio@zerothbio.com`). EmailJS recipients are configured separately in its server-side template.
+- Product quote actions select C1110 or C1120 and include that selection in both `message` and `product`. Changing to a different inquiry topic, choosing a general CFPS quote, or clearing the selection removes the SKU without changing the visitor's message.
+- Cross-page links can use `/ko/?inquiry=technical#cform` (or the English homepage) to select a known inquiry topic and focus the form. Only topic keys already present in the form are accepted; URL parameters never populate a message, product or DNA sequence.
+- Only an EmailJS 200 response or an endpoint response with `ok: true` / `success: true` clears the form and reports acceptance. Fast submissions, honeypot holds, duplicate submissions and failures do not claim delivery or erase entries.
 - Built-in protection: blockHeadless, limitRate (10 s), honeypot field, minimum fill time.
 - Alternative backend without a third party: Google Apps Script (`form-backend/apps-script/`, set `provider: 'endpoint'`).
+- Offline regression checks: `node --test tests/contact.test.cjs` runs the actual contact script with DOM/provider doubles and sends no email.
 
 ## Maintenance rules (ZBIO-BRD-WEB-001)
 

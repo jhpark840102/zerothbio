@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=20261214">
+<link rel="stylesheet" href="assets/styles.css?v=20261214-r3">
 </head>
 <body>
 
@@ -221,8 +221,7 @@
           <p>무세포 유전자 발현이 관찰·측정·데이터 해석으로 이어지는 교육 흐름을 확인해 보세요.</p>
         </div>
         <a class="film-card" href="https://www.youtube.com/watch?v=oRa5HEFBEYE" target="_blank" rel="noopener noreferrer" aria-label="YouTube에서 MyGenLab Campus 소개영상 보기">
-          <img class="film-gif" src="../assets/img/mygenlab-campus-intro.gif" alt="" width="400" height="300" loading="lazy" aria-hidden="true">
-          <img class="film-poster" src="../assets/img/mygenlab-campus-video-poster.webp" alt="" width="640" height="480" loading="lazy" aria-hidden="true">
+          <img class="film-poster" src="../assets/img/mygenlab-campus-video-poster.webp" alt="" width="640" height="480" loading="lazy" decoding="async" aria-hidden="true">
           <span class="film-play"><span aria-hidden="true">▶</span> YouTube에서 보기</span>
         </a>
       </div>
@@ -270,14 +269,33 @@
   var btn = document.querySelector('.nav-toggle');
   var links = document.getElementById('nav-links');
   if (!btn || !links) return;
-  btn.addEventListener('click', function () {
-    var open = links.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  var mobileMenu = window.matchMedia('(max-width: 960px)');
+  function setMenuOpen(open, returnFocus) {
+    links.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    if (returnFocus) btn.focus();
+  }
+  setMenuOpen(false);
+  btn.addEventListener('click', function () {
+    setMenuOpen(!links.classList.contains('open'));
   });
   links.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A') { links.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+    var link = e.target.closest && e.target.closest('a');
+    if (link && links.contains(link)) setMenuOpen(false);
   });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && links.classList.contains('open')) {
+      e.preventDefault();
+      setMenuOpen(false, true);
+    }
+  });
+  document.addEventListener('click', function (e) {
+    if (links.classList.contains('open') && !links.contains(e.target) && !btn.contains(e.target)) setMenuOpen(false);
+  });
+  function resetDesktopMenu(e) { if (!e.matches) setMenuOpen(false); }
+  if (mobileMenu.addEventListener) mobileMenu.addEventListener('change', resetDesktopMenu);
+  else mobileMenu.addListener(resetDesktopMenu);
 })();
 </script>
 </body>

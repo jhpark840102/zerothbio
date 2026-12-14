@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="preload" as="image" href="../assets/img/hero-lab.webp">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261214">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261214-r3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ZerothBIO Inc.","alternateName":"(주)제로스바이오","url":"https://www.zerothbio.com/ko/","logo":"https://www.zerothbio.com/assets/img/logo-navy.png","email":"zerothbio@zerothbio.com","telephone":"+82-70-8064-1061","address":{"@type":"PostalAddress","streetAddress":"영통구 신원로250번길 13, 영통테라타워 A동 1208호","addressLocality":"수원시","addressRegion":"경기도","addressCountry":"KR"}}</script>
 </head>
 <body>
@@ -48,14 +48,14 @@
     </nav>
     <div class="hdr-utils">
       <div class="lang" aria-label="언어 선택" style="align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#203850" stroke-width="1.6" aria-hidden="true" style="margin-right:4px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg><a href="../" hreflang="en" lang="en">EN</a><span aria-hidden="true">/</span><span aria-current="true">KR</span></div>
-      <a class="btn btn-primary" href="#contact">문의하기</a>
+      <a class="btn btn-primary" href="#cform">문의하기</a>
     </div>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mnav">메뉴</button>
   </div>
   <div class="mnav" id="mnav" hidden>
     <div class="wrap">
       <a href="#propel">ProPEL</a><a href="#technology">기술</a><a href="#cfps">CFPS Kit</a><a href="../tools/cfps-design/">DNA 설계</a><a href="../mygenlab/">MyGenLab</a><a href="#collaboration">협업</a><a href="#about">회사 소개</a>
-      <a class="btn btn-primary" href="#contact">제로스바이오에 문의하기</a>
+      <a class="btn btn-primary" href="#cform">제로스바이오에 문의하기</a>
     </div>
   </div>
 </header>
@@ -68,10 +68,9 @@
   <div class="wrap">
     <div class="hero-copy">
       <p class="slogan">첫 번째 실험 이전에는,<br><b>0번째</b>가 있습니다.</p>
-      <p class="eyebrow">PROTEIN AI &amp; PRECISE EXPERIMENTAL LABS</p>
-      <h1 class="wordmark" id="hero-h" aria-label="ProPEL — 자율 단백질 엔지니어링 시스템">Pro<span>PEL</span></h1>
-      <p class="hero-sub">단백질 설계에서 기능 근거까지</p>
-      <p class="lead">제로스바이오는 자율 단백질 엔지니어링 시스템을 구축하고 있습니다. ProPEL은 단백질 설계, 무세포 단백질 생산, 기능 측정과 학습을 하나로 연결해 실험으로 측정된 기능 단백질 데이터를 만듭니다.</p>
+      <p class="wordmark" aria-label="ProPEL">Pro<span>PEL</span></p>
+      <h1 class="hero-title" id="hero-h">단백질 설계에서 기능 근거까지</h1>
+      <p class="lead">제로스바이오는 ProPEL을 통해 단백질 설계·무세포 생산·기능 측정·학습을 연결하는 자율 단백질 엔지니어링 시스템을 구축하고 있습니다.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#propel">ProPEL 살펴보기 <span class="arr" aria-hidden="true">→</span></a>
         <a class="tlink" href="#cfps">CFPS Kit 보기 <span class="arr" aria-hidden="true">→</span></a>
@@ -92,19 +91,17 @@
         <span><span class="k">LEARN</span><b>구조화된 기능 데이터</b></span></div></li>
     </ol>
   </div>
-  <ul class="verbs" aria-hidden="true"><li>DESIGN</li><li>BUILD</li><li>TEST</li><li>LEARN</li></ul>
 </section>
 
-<section class="features" aria-label="제로스바이오가 하는 일" style="padding:0">
+<nav class="entry-points" aria-label="목적별 바로가기">
   <div class="wrap">
     <ul>
-      <li><svg viewBox="0 0 40 40" fill="none" stroke="#09223E" stroke-width="1.75" aria-hidden="true"><circle cx="10" cy="12" r="3.5"/><circle cx="30" cy="10" r="3.5"/><circle cx="20" cy="28" r="3.5" stroke="#128291"/><circle cx="32" cy="30" r="3"/><path d="M13 13.5l14-2.5M11.8 15l6.5 10M29 12.8l-7.3 12.3M23.4 28.5l5.6 1"/></svg><span>단백질 AI 설계<small>검증 가능한 후보 가설</small></span></li>
-      <li><svg viewBox="0 0 40 40" fill="none" stroke="#09223E" stroke-width="1.75" aria-hidden="true"><path d="M15 5h10M17 5v11L8 32a2 2 0 0 0 1.8 3h20.4a2 2 0 0 0 1.8-3L23 16V5"/><path d="M12 26h16" stroke="#128291"/></svg><span>무세포 단백질 합성<small>발현 단계에 세포 배양 불필요</small></span></li>
-      <li><svg viewBox="0 0 40 40" fill="none" stroke="#09223E" stroke-width="1.75" aria-hidden="true"><path d="M5 34h30"/><path d="M10 34V24M16 34V17M22 34V21M28 34V10" /><path d="M28 34V10" stroke="#128291" stroke-width="3"/></svg><span>측정된 기능 데이터<small>수치 + 조건 + 근거</small></span></li>
-      <li><svg viewBox="0 0 40 40" fill="none" stroke="#09223E" stroke-width="1.75" aria-hidden="true"><circle cx="13" cy="13" r="5"/><circle cx="27" cy="13" r="5" stroke="#128291"/><path d="M4 33c0-5 4-9 9-9s9 4 9 9M18 33c0-5 4-9 9-9s9 4 9 9"/></svg><span>연구 협업<small>산업계·학계 파트너</small></span></li>
+      <li><a class="entry-link" href="#collaboration"><span><strong>연구 협업</strong><small>단백질 엔지니어링과 기능 데이터 생성 협업을 살펴보세요.</small></span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a class="entry-link" href="#cfps"><span><strong>CFPS 제품</strong><small>100 rxn·200 rxn Kit의 구성과 제품 사양을 확인하세요.</small></span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a class="entry-link" href="#mygenlab"><span><strong>교육 플랫폼</strong><small>MyGenLab Campus의 무세포 유전자 발현·측정·해석 교육을 만나보세요.</small></span><span class="arr" aria-hidden="true">→</span></a></li>
     </ul>
   </div>
-</section>
+</nav>
 
 <!-- 02 PROOF STRIP -->
 <section class="proof" aria-label="현재 확인 가능한 사실">
@@ -317,14 +314,16 @@
           <h3 id="sku1">Cell-Free Protein Synthesis Kit · 100 rxn</h3>
           <span class="price">₩500,000</span>
           <dl><dt>2x Master Mix</dt><dd>5 × 500 µL</dd><dt>E. coli Extract</dt><dd>5 × 300 µL</dd></dl>
+          <a class="btn btn-secondary sku-inquiry" href="#cform" data-inquiry-topic="cfps" data-inquiry-product="C1110" data-product-label="CFPS Kit · 100 rxn (C1110)">100 rxn 견적 문의 <span class="arr" aria-hidden="true">→</span></a>
         </article>
         <article class="sku" aria-labelledby="sku2">
           <div class="sku-top"><span class="cat">Cat. No. C1120</span><span class="per">₩80,000 / mL</span></div>
           <h3 id="sku2">Cell-Free Protein Synthesis Kit · 200 rxn</h3>
           <span class="price">₩800,000</span>
           <dl><dt>2x Master Mix</dt><dd>5 × 1,000 µL</dd><dt>E. coli Extract</dt><dd>5 × 600 µL</dd></dl>
+          <a class="btn btn-secondary sku-inquiry" href="#cform" data-inquiry-topic="cfps" data-inquiry-product="C1120" data-product-label="CFPS Kit · 200 rxn (C1120)">200 rxn 견적 문의 <span class="arr" aria-hidden="true">→</span></a>
         </article>
-        <p class="bulk">대용량 공급(100 mL 이상): <b>₩50,000 / mL</b>. mL당 가격은 총 반응 부피 기준입니다. <a class="tlink" href="#contact">견적 요청 <span class="arr" aria-hidden="true">→</span></a></p>
+        <p class="bulk">대용량 공급(100 mL 이상): <b>₩50,000 / mL</b>. mL당 가격은 총 반응 부피 기준입니다. <a class="tlink" href="#cform" data-inquiry-topic="cfps">견적 요청 <span class="arr" aria-hidden="true">→</span></a></p>
       </div>
     </div>
 <div class="cfps-design-entry"><div><h3>CFPS DNA 설계</h3><p>ORF에서 합성 서열과 클로닝·PCR primer 초안을 만들고 다운로드하세요.</p></div><a class="btn btn-primary" href="../tools/cfps-design/">DNA 설계하기 <span class="arr" aria-hidden="true">→</span></a></div>
@@ -344,7 +343,7 @@
         <p class="lead">무세포 유전자 발현, 측정, 데이터 기반 해석을 분자생물학·유전학·생화학 학부 실험과정에 연결하는 교수자 중심 교육 플랫폼입니다.</p>
         <div class="myg-actions">
           <a class="btn btn-primary" href="../mygenlab/">MyGenLab 홈페이지 보기</a>
-          <a class="tlink" href="mailto:zerothbio@zerothbio.com?subject=MyGenLab%20Campus%20Faculty%20Pilot%20문의">Faculty Pilot 문의 <span class="arr" aria-hidden="true">→</span></a>
+          <a class="tlink" href="#cform" data-inquiry-topic="education">Faculty Pilot 문의 <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>
@@ -360,8 +359,7 @@
         <p>무세포 유전자 발현이 분자생물학 개념에서 관찰·측정·근거 기반 학습으로 이어지는 과정을 확인해 보세요.</p>
       </div>
       <a class="myg-video-link" href="https://www.youtube.com/watch?v=oRa5HEFBEYE" target="_blank" rel="noopener noreferrer" aria-label="YouTube에서 MyGenLab Campus 소개영상 보기">
-        <img class="myg-gif" src="../assets/img/mygenlab-campus-intro.gif" alt="" width="400" height="300" loading="lazy" aria-hidden="true">
-        <img class="myg-gif-poster" src="../assets/img/mygenlab-campus-video-poster.webp" alt="" width="640" height="480" loading="lazy" aria-hidden="true">
+        <img class="myg-video-poster" src="../assets/img/mygenlab-campus-video-poster.webp" alt="" width="640" height="480" loading="lazy" decoding="async" aria-hidden="true">
         <span class="myg-youtube"><span aria-hidden="true">▶</span> YouTube에서 보기</span>
       </a>
     </div>
@@ -395,9 +393,9 @@
       <p class="lead">산업계·연구 파트너와는 실험과 그 실험이 만들어야 할 데이터를 중심으로 협업 범위를 설계합니다.</p>
     </div>
     <div class="collab-grid">
-      <div class="collab"><h3>단백질 엔지니어링</h3><p>후보 생성, 실험 평가, 반복형 단백질 엔지니어링 워크플로를 논의합니다.</p><a class="tlink" href="#contact">프로젝트 문의 <span class="arr" aria-hidden="true">→</span></a></div>
-      <div class="collab"><h3>기능 데이터 생성</h3><p>정해진 조건에서 단백질 기능 데이터를 측정하는 실험을 함께 설계합니다.</p><a class="tlink" href="#contact">데이터셋 문의 <span class="arr" aria-hidden="true">→</span></a></div>
-      <div class="collab"><h3>플랫폼 협업</h3><p>ProPEL 워크플로가 설계·실험·측정·학습을 어떻게 연결하는지 함께 검토합니다.</p><a class="tlink" href="#contact">플랫폼 문의 <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="collab"><h3>단백질 엔지니어링</h3><p>후보 생성, 실험 평가, 반복형 단백질 엔지니어링 워크플로를 논의합니다.</p><a class="tlink" href="#cform" data-inquiry-topic="protein">프로젝트 문의 <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="collab"><h3>기능 데이터 생성</h3><p>정해진 조건에서 단백질 기능 데이터를 측정하는 실험을 함께 설계합니다.</p><a class="tlink" href="#cform" data-inquiry-topic="data">데이터셋 문의 <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="collab"><h3>플랫폼 협업</h3><p>ProPEL 워크플로가 설계·실험·측정·학습을 어떻게 연결하는지 함께 검토합니다.</p><a class="tlink" href="#cform" data-inquiry-topic="technical">플랫폼 문의 <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
   </div>
 </section>
@@ -437,9 +435,10 @@
         <dt>연구소</dt><dd>경기도 수원시 영통구 신원로250번길 13, 영통테라타워 A동 1208호</dd>
       </dl>
     </div>
-    <form class="cform" id="cform" novalidate aria-labelledby="form-h">
+    <form class="cform" id="cform" tabindex="-1" novalidate aria-labelledby="form-h">
       <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
       <h3 id="form-h">0번째에서 시작하세요.</h3>
+      <p class="form-delivery-note" id="form-delivery-note">문의 내용을 작성한 후 전송 방식을 확인해 주세요.</p>
       <div class="row2">
         <div class="field"><label for="f-name">이름 <span class="req">(필수)</span></label><input id="f-name" name="name" autocomplete="name" required aria-required="true"></div>
         <div class="field"><label for="f-org">소속</label><input id="f-org" name="org" autocomplete="organization"></div>
@@ -447,14 +446,16 @@
       <div class="field"><label for="f-email">업무용 이메일 <span class="req">(필수)</span></label><input id="f-email" name="email" type="email" autocomplete="email" required aria-required="true"></div>
       <div class="field"><label for="f-topic">문의 유형</label>
         <select id="f-topic" name="topic">
-          <option>CFPS Kit 주문·견적</option>
-          <option>MyGenLab Campus·Faculty Pilot</option>
-          <option>기술 문의</option>
-          <option>단백질 엔지니어링 협업</option>
-          <option>기능 데이터 생성</option>
-          <option>투자 문의(IR)</option>
+          <option data-topic="cfps">CFPS Kit 주문·견적</option>
+          <option data-topic="education">MyGenLab Campus·Faculty Pilot</option>
+          <option data-topic="technical">기술 문의</option>
+          <option data-topic="protein">단백질 엔지니어링 협업</option>
+          <option data-topic="data">기능 데이터 생성</option>
+          <option data-topic="investor">투자 문의(IR)</option>
         </select>
       </div>
+      <input type="hidden" id="f-product" name="product">
+      <p class="product-context" id="f-product-context" aria-live="polite" hidden><span id="f-product-label"></span><button type="button" id="f-product-clear">선택 해제</button></p>
       <div class="field"><label for="f-msg">문의 내용 <span class="req">(필수)</span></label><textarea id="f-msg" name="message" required aria-required="true"></textarea></div>
       <label class="consent" for="f-consent"><input type="checkbox" id="f-consent" name="consent" required aria-required="true"> <span>문의 응대를 위해 이름·이메일·소속·문의 내용을 수집·이용하는 데 동의합니다. 보유 기간은 문의 처리 후 1년이며, 동의를 거부할 수 있으나 거부 시 문의에 답변드리기 어렵습니다. <span class="req">(필수)</span></span></label>
       <div><button class="btn btn-primary" type="submit" id="f-submit">문의 보내기 <span class="arr" aria-hidden="true">→</span></button></div>
@@ -473,7 +474,7 @@
         <p style="margin:0;max-width:36ch">ProPEL로 연결되는, 단백질 AI를 위한 실험 기반 기능 단백질 데이터.</p>
       </div>
       <div><h4>PLATFORM</h4><ul><li><a href="#propel">ProPEL</a></li><li><a href="#technology">기술</a></li></ul></div>
-      <div><h4>PRODUCTS</h4><ul><li><a href="#cfps">CFPS Kit</a></li><li><a href="../tools/cfps-design/">DNA 설계</a></li><li><a href="../mygenlab/">MyGenLab Campus</a></li><li><a href="#documents">기술 문서</a></li><li><a href="#contact">견적 요청</a></li></ul></div>
+      <div><h4>PRODUCTS</h4><ul><li><a href="#cfps">CFPS Kit</a></li><li><a href="../tools/cfps-design/">DNA 설계</a></li><li><a href="../mygenlab/">MyGenLab Campus</a></li><li><a href="#documents">기술 문서</a></li><li><a href="#cform" data-inquiry-topic="cfps">견적 요청</a></li></ul></div>
       <div><h4>COMPANY</h4><ul><li><a href="#about">회사 소개</a></li><li><a href="#collaboration">협업</a></li><li><a href="mailto:zerothbio@zerothbio.com">zerothbio@zerothbio.com</a></li></ul></div>
     </div>
     <div class="f-bottom">
@@ -482,8 +483,8 @@
     </div>
   </div>
 </footer>
-<script src="../assets/js/config.js?v=20261214"></script>
+<script src="../assets/js/config.js?v=20261214-r3"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-<script src="../assets/js/main.js?v=20261214" defer></script>
+<script src="../assets/js/main.js?v=20261214-r3" defer></script>
 </body>
 </html>

@@ -49,14 +49,14 @@
     </nav>
     <div class="hdr-utils">
       <div class="lang" aria-label="Language" style="align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#203850" stroke-width="1.6" aria-hidden="true" style="margin-right:4px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg><span aria-current="true">EN</span><span aria-hidden="true">/</span><a href="ko/" hreflang="ko" lang="ko">KR</a></div>
-      <a class="btn btn-primary" href="#contact">Contact</a>
+      <a class="btn btn-primary" href="#cform">Contact</a>
     </div>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mnav">Menu</button>
   </div>
   <div class="mnav" id="mnav" hidden>
     <div class="wrap">
       <a href="#propel">ProPEL</a><a href="#technology">Technology</a><a href="#cfps">CFPS Kit</a><a href="tools/cfps-design/">DNA Design (KR)</a><a href="mygenlab/">MyGenLab</a><a href="#collaboration">Collaboration</a><a href="#about">About</a>
-      <a class="btn btn-primary" href="#contact">Talk to ZerothBIO</a>
+      <a class="btn btn-primary" href="#cform">Talk to ZerothBIO</a>
     </div>
   </div>
 </header>
@@ -69,10 +69,9 @@
   <div class="wrap">
     <div class="hero-copy">
       <p class="slogan">Before the First,<br>There’s <b>Zeroth.</b></p>
-      <p class="eyebrow">PROTEIN AI &amp; PRECISE EXPERIMENTAL LABS</p>
-      <h1 class="wordmark" id="hero-h" aria-label="ProPEL — Autonomous Protein Engineering System">Pro<span>PEL</span></h1>
-      <p class="hero-sub">From protein design to functional evidence</p>
-      <p class="lead">ZerothBIO is building an autonomous protein engineering system. ProPEL connects protein design, cell-free production, functional measurement and learning to create experimentally measured functional protein data.</p>
+      <p class="wordmark" aria-label="ProPEL">Pro<span>PEL</span></p>
+      <h1 class="hero-title" id="hero-h">From protein design to functional evidence</h1>
+      <p class="lead">ZerothBIO is building an autonomous protein engineering system through ProPEL, connecting protein design, cell-free production, functional measurement and learning.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#propel">Explore ProPEL <span class="arr" aria-hidden="true">→</span></a>
         <a class="tlink" href="#cfps">View the CFPS Kit <span class="arr" aria-hidden="true">→</span></a>
@@ -93,19 +92,17 @@
         <span><span class="k">LEARN</span><b>Structured Functional Data</b></span></div></li>
     </ol>
   </div>
-  <ul class="verbs" aria-hidden="true"><li>DESIGN</li><li>BUILD</li><li>TEST</li><li>LEARN</li></ul>
 </section>
 
-<section class="features" aria-label="What ZerothBIO does" style="padding:0">
+<nav class="entry-points" aria-label="Explore by interest">
   <div class="wrap">
     <ul>
-      <li><svg viewBox="0 0 40 40" fill="none" stroke="#09223E" stroke-width="1.75" aria-hidden="true"><circle cx="10" cy="12" r="3.5"/><circle cx="30" cy="10" r="3.5"/><circle cx="20" cy="28" r="3.5" stroke="#128291"/><circle cx="32" cy="30" r="3"/><path d="M13 13.5l14-2.5M11.8 15l6.5 10M29 12.8l-7.3 12.3M23.4 28.5l5.6 1"/></svg><span>Protein AI Design<small>Testable candidate hypotheses</small></span></li>
-      <li><svg viewBox="0 0 40 40" fill="none" stroke="#09223E" stroke-width="1.75" aria-hidden="true"><path d="M15 5h10M17 5v11L8 32a2 2 0 0 0 1.8 3h20.4a2 2 0 0 0 1.8-3L23 16V5"/><path d="M12 26h16" stroke="#128291"/></svg><span>Cell-Free Protein Synthesis<small>No cell-culture step for expression</small></span></li>
-      <li><svg viewBox="0 0 40 40" fill="none" stroke="#09223E" stroke-width="1.75" aria-hidden="true"><path d="M5 34h30"/><path d="M10 34V24M16 34V17M22 34V21M28 34V10" /><path d="M28 34V10" stroke="#128291" stroke-width="3"/></svg><span>Measured Functional Data<small>Value + condition + evidence</small></span></li>
-      <li><svg viewBox="0 0 40 40" fill="none" stroke="#09223E" stroke-width="1.75" aria-hidden="true"><circle cx="13" cy="13" r="5"/><circle cx="27" cy="13" r="5" stroke="#128291"/><path d="M4 33c0-5 4-9 9-9s9 4 9 9M18 33c0-5 4-9 9-9s9 4 9 9"/></svg><span>Research Collaboration<small>Industry and academic partners</small></span></li>
+      <li><a class="entry-link" href="#collaboration"><span><strong>Research collaboration</strong><small>Explore protein engineering and functional data collaborations.</small></span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a class="entry-link" href="#cfps"><span><strong>CFPS products</strong><small>View the 100 and 200 reaction kits, their contents and specifications.</small></span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a class="entry-link" href="#mygenlab"><span><strong>Education platform</strong><small>Explore cell-free gene expression, measurement and interpretation with MyGenLab Campus.</small></span><span class="arr" aria-hidden="true">→</span></a></li>
     </ul>
   </div>
-</section>
+</nav>
 
 <!-- 02 PROOF STRIP -->
 <section class="proof" aria-label="Current verifiable facts">
@@ -318,14 +315,16 @@
           <h3 id="sku1">Cell-Free Protein Synthesis Kit · 100 rxn</h3>
           <span class="price">₩500,000</span>
           <dl><dt>2x Master Mix</dt><dd>5 × 500 µL</dd><dt>E. coli Extract</dt><dd>5 × 300 µL</dd></dl>
+          <a class="btn btn-secondary sku-inquiry" href="#cform" data-inquiry-topic="cfps" data-inquiry-product="C1110" data-product-label="CFPS Kit · 100 rxn (C1110)">Request a 100 rxn quote <span class="arr" aria-hidden="true">→</span></a>
         </article>
         <article class="sku" aria-labelledby="sku2">
           <div class="sku-top"><span class="cat">Cat. No. C1120</span><span class="per">₩80,000 / mL</span></div>
           <h3 id="sku2">Cell-Free Protein Synthesis Kit · 200 rxn</h3>
           <span class="price">₩800,000</span>
           <dl><dt>2x Master Mix</dt><dd>5 × 1,000 µL</dd><dt>E. coli Extract</dt><dd>5 × 600 µL</dd></dl>
+          <a class="btn btn-secondary sku-inquiry" href="#cform" data-inquiry-topic="cfps" data-inquiry-product="C1120" data-product-label="CFPS Kit · 200 rxn (C1120)">Request a 200 rxn quote <span class="arr" aria-hidden="true">→</span></a>
         </article>
-        <p class="bulk">Bulk supply (100 mL and above): <b>₩50,000 / mL</b>. Per-mL prices refer to total reaction volume. <a class="tlink" href="#contact">Request a quote <span class="arr" aria-hidden="true">→</span></a></p>
+        <p class="bulk">Bulk supply (100 mL and above): <b>₩50,000 / mL</b>. Per-mL prices refer to total reaction volume. <a class="tlink" href="#cform" data-inquiry-topic="cfps">Request a quote <span class="arr" aria-hidden="true">→</span></a></p>
       </div>
     </div>
 <div class="cfps-design-entry"><div><h3>CFPS DNA Design</h3><p>Create synthesis and cloning/PCR design drafts from your ORF. Korean interface.</p></div><a class="btn btn-primary" href="tools/cfps-design/">Design DNA (KR) <span class="arr" aria-hidden="true">→</span></a></div>
@@ -345,7 +344,7 @@
         <p class="lead">A faculty-oriented laboratory platform that brings cell-free gene expression, measurement and evidence-based reasoning into undergraduate molecular biology, genetics and biochemistry courses.</p>
         <div class="myg-actions">
           <a class="btn btn-primary" href="mygenlab/">Visit MyGenLab</a>
-          <a class="tlink" href="mailto:zerothbio01@gmail.com?subject=MyGenLab%20Campus%20Faculty%20Pilot">Request a Faculty Pilot <span class="arr" aria-hidden="true">→</span></a>
+          <a class="tlink" href="#cform" data-inquiry-topic="education">Request a Faculty Pilot <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>
@@ -361,8 +360,7 @@
         <p>See how cell-free gene expression moves from molecular concepts to observation, measurement and evidence-based learning.</p>
       </div>
       <a class="myg-video-link" href="https://www.youtube.com/watch?v=oRa5HEFBEYE" target="_blank" rel="noopener noreferrer" aria-label="Watch the MyGenLab Campus introduction film on YouTube">
-        <img class="myg-gif" src="assets/img/mygenlab-campus-intro.gif" alt="" width="400" height="300" loading="lazy" aria-hidden="true">
-        <img class="myg-gif-poster" src="assets/img/mygenlab-campus-video-poster.webp" alt="" width="640" height="480" loading="lazy" aria-hidden="true">
+        <img class="myg-video-poster" src="assets/img/mygenlab-campus-video-poster.webp" alt="" width="640" height="480" loading="lazy" decoding="async" aria-hidden="true">
         <span class="myg-youtube"><span aria-hidden="true">▶</span> Watch on YouTube</span>
       </a>
     </div>
@@ -396,9 +394,9 @@
       <p class="lead">For industry and research partners, we scope collaborations around the experiment and the data it should produce.</p>
     </div>
     <div class="collab-grid">
-      <div class="collab"><h3>Protein Engineering</h3><p>Discuss candidate generation, experimental evaluation and iterative protein engineering workflows.</p><a class="tlink" href="#contact">Discuss a project <span class="arr" aria-hidden="true">→</span></a></div>
-      <div class="collab"><h3>Functional Data Generation</h3><p>Design experiments that produce measured protein-function data under defined conditions.</p><a class="tlink" href="#contact">Discuss a dataset <span class="arr" aria-hidden="true">→</span></a></div>
-      <div class="collab"><h3>Platform Collaboration</h3><p>Explore how ProPEL workflows connect design, experimentation, measurement and learning.</p><a class="tlink" href="#contact">Discuss the platform <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="collab"><h3>Protein Engineering</h3><p>Discuss candidate generation, experimental evaluation and iterative protein engineering workflows.</p><a class="tlink" href="#cform" data-inquiry-topic="protein">Discuss a project <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="collab"><h3>Functional Data Generation</h3><p>Design experiments that produce measured protein-function data under defined conditions.</p><a class="tlink" href="#cform" data-inquiry-topic="data">Discuss a dataset <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="collab"><h3>Platform Collaboration</h3><p>Explore how ProPEL workflows connect design, experimentation, measurement and learning.</p><a class="tlink" href="#cform" data-inquiry-topic="technical">Discuss the platform <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
   </div>
 </section>
@@ -433,14 +431,15 @@
       <div class="about-vals"><span>Scientific</span><span>Reliable</span><span>Minimal</span><span>Intelligent</span><span>Transparent</span></div>
       <dl class="cinfo" id="contact">
         <dt>COMPANY</dt><dd>(주)제로스바이오 · ZerothBIO Inc.</dd>
-        <dt>EMAIL</dt><dd><a href="mailto:zerothbio@gmail.com">zerothbio@gmail.com</a></dd>
+        <dt>EMAIL</dt><dd><a href="mailto:zerothbio01@gmail.com">zerothbio01@gmail.com</a></dd>
         <dt>PHONE</dt><dd><a href="tel:+827080641061">070-8064-1061</a></dd>
         <dt>LAB</dt><dd>Ste 1208, Building A, 13, Sinwon-ro 250beon-gil, Yeongtong-gu, Suwon-si, Gyeonggi-do, Republic of Korea</dd>
       </dl>
     </div>
-    <form class="cform" id="cform" novalidate aria-labelledby="form-h">
+    <form class="cform" id="cform" tabindex="-1" novalidate aria-labelledby="form-h">
       <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
       <h3 id="form-h">Start at Zeroth.</h3>
+      <p class="form-delivery-note" id="form-delivery-note">Complete your inquiry, then review the sending instructions.</p>
       <div class="row2">
         <div class="field"><label for="f-name">Name <span class="req">(required)</span></label><input id="f-name" name="name" autocomplete="name" required aria-required="true"></div>
         <div class="field"><label for="f-org">Organization</label><input id="f-org" name="org" autocomplete="organization"></div>
@@ -448,14 +447,16 @@
       <div class="field"><label for="f-email">Work email <span class="req">(required)</span></label><input id="f-email" name="email" type="email" autocomplete="email" required aria-required="true"></div>
       <div class="field"><label for="f-topic">Topic</label>
         <select id="f-topic" name="topic">
-          <option>CFPS Kit order or quote</option>
-          <option>MyGenLab Campus or Faculty Pilot</option>
-          <option>Technical question</option>
-          <option>Protein engineering collaboration</option>
-          <option>Functional data generation</option>
-          <option>Investor relations</option>
+          <option data-topic="cfps">CFPS Kit order or quote</option>
+          <option data-topic="education">MyGenLab Campus or Faculty Pilot</option>
+          <option data-topic="technical">Technical question</option>
+          <option data-topic="protein">Protein engineering collaboration</option>
+          <option data-topic="data">Functional data generation</option>
+          <option data-topic="investor">Investor relations</option>
         </select>
       </div>
+      <input type="hidden" id="f-product" name="product">
+      <p class="product-context" id="f-product-context" aria-live="polite" hidden><span id="f-product-label"></span><button type="button" id="f-product-clear">Clear selection</button></p>
       <div class="field"><label for="f-msg">Message <span class="req">(required)</span></label><textarea id="f-msg" name="message" required aria-required="true"></textarea></div>
       <label class="consent" for="f-consent"><input type="checkbox" id="f-consent" name="consent" required aria-required="true"> <span>I agree that ZerothBIO collects my name, email, organization and message to respond to this inquiry, and keeps them for 1 year after the inquiry is handled. I may decline, but ZerothBIO cannot respond without this information. <span class="req">(required)</span></span></label>
       <div><button class="btn btn-primary" type="submit" id="f-submit">Talk to ZerothBIO <span class="arr" aria-hidden="true">→</span></button></div>
@@ -474,7 +475,7 @@
         <p style="margin:0;max-width:36ch">Experimentally measured functional protein data for protein AI, connected through ProPEL.</p>
       </div>
       <div><h4>PLATFORM</h4><ul><li><a href="#propel">ProPEL</a></li><li><a href="#technology">Technology</a></li></ul></div>
-      <div><h4>PRODUCTS</h4><ul><li><a href="#cfps">CFPS Kit</a></li><li><a href="tools/cfps-design/">DNA Design (KR)</a></li><li><a href="mygenlab/">MyGenLab Campus</a></li><li><a href="#documents">Documents</a></li><li><a href="#contact">Request a quote</a></li></ul></div>
+      <div><h4>PRODUCTS</h4><ul><li><a href="#cfps">CFPS Kit</a></li><li><a href="tools/cfps-design/">DNA Design (KR)</a></li><li><a href="mygenlab/">MyGenLab Campus</a></li><li><a href="#documents">Documents</a></li><li><a href="#cform" data-inquiry-topic="cfps">Request a quote</a></li></ul></div>
       <div><h4>COMPANY</h4><ul><li><a href="#about">About</a></li><li><a href="#collaboration">Collaboration</a></li><li><a href="mailto:zerothbio01@gmail.com">zerothbio01@gmail.com</a></li></ul></div>
     </div>
     <div class="f-bottom">
